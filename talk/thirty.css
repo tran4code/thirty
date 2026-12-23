@@ -1,5 +1,5 @@
 /* Thirty's look, after the party flyer: gold neon on photo-black. Colours only; sizes stay talk.css's. */
-html:root, html:root[data-theme="light"], html:root[data-theme="dark"] {
+html:root, html:root:not([data-theme]), html:root[data-theme="light"], html:root[data-theme="dark"] {
   --bg: #0d0c0a; --panel: #17150f; --fg: #f4ecd8; --muted: #b9ab86; --line: #3a321c;
   --accent: #f5c518; --mark: #f5c518; --lit: #3b3415;
 }
@@ -314,3 +314,13 @@ body.layout-page .field-head h1 { font: italic 400 clamp(40px, 6vw, 84px)/1 Geor
   #m19-ev3 .inset, #m22-book .inset, #m18-toscano .inset { display: block; top: 9vh; right: auto; left: 50%; height: 46%; width: auto; max-width: 84vw; object-fit: cover; transform: translateX(-50%) rotate(-2deg); }
   #m19-ev3 .over, #m22-book .over, #m18-toscano .over { top: 58%; bottom: 0; left: 0; right: 0; padding: 0 7vw; justify-content: flex-start; }
 }
+
+/* ---- phones ---- */
+html { -webkit-text-size-adjust: 100%; } .mem, .field-back, .voice-done, .voice-tog, .w-go { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.voice-done { bottom: calc(16px + env(safe-area-inset-bottom)); } .field-back, .voice-tog { top: calc(12px + env(safe-area-inset-top)); }
+.field-end { bottom: calc(5vh + env(safe-area-inset-bottom)); }
+@media (hover: none) {
+  .mem:not(.lost) .mem-name { opacity: .9; white-space: normal; width: 130%; text-align: center; font-size: 11.5px; line-height: 1.1; transform: translate(-50%, -30%); }
+  .mem:not(.lost) .mem-orb.words + .mem-name { display: none; }
+}
+@media (max-width: 700px) { .field-head { top: calc(2.5vh + env(safe-area-inset-top)); padding: 0 5vw; } .mem-orb.words span { font-size: 12.5px; } }

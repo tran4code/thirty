@@ -199,9 +199,9 @@
     player.addEventListener("ended", () => { mark(1); fin.classList.add("on"); });
     fin.addEventListener("click", () => document.dispatchEvent(new Event("thirty-home")));
     document.addEventListener("thirty-home", () => { player.pause(); mark(0); fin.classList.remove("on"); last = null; });
-    document.addEventListener("thirty-open", () => { last = null; play(); });
+    document.addEventListener("thirty-open", e => { last = null; play(e.detail ? document.getElementById(e.detail) : null); });
     let last = null;
-    const play = () => { const cur = document.querySelector(".slide.cur"); if (cur === last) return; last = cur;
+    const play = forced => { const cur = forced || document.querySelector(".slide.cur"); if (cur === last) return; last = cur;
       player.pause(); mark(0); fin.classList.remove("on");
       if (on && cur && cur.dataset.voice) { player.src = cur.dataset.voice; player.play().catch(() => {}); } };
     tog.addEventListener("click", () => { on = !on; tog.textContent = on ? L.voiceOn : L.voiceOff; tog.classList.toggle("off", !on); last = null; play(); tog.blur(); });

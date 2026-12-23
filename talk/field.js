@@ -70,7 +70,9 @@
   function open(m) {
     seen.add(m); m.b.classList.add("seen"); tally();
     location.hash = "#" + m.s.id; field.classList.add("away"); document.body.classList.add("in-memory");
-    setTimeout(() => document.dispatchEvent(new Event("thirty-open")), 60);
+    /* Sent inside the tap itself, with the memory's id: iPhone Safari only lets sound start
+       from the tap, not a moment after it. */
+    document.dispatchEvent(new CustomEvent("thirty-open", { detail: m.s.id }));
   }
   function home() {
     if (field.classList.contains("away")) document.dispatchEvent(new Event("thirty-home"));
